@@ -4,87 +4,94 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fortune Stick | เซียมซีเสมือนจริง เขย่าจริง ลุ้นจริง ได้เลขจริง</title>
-<meta name="description" content="Fortune Stick แอปเซียมซีที่จำลองการเขย่ากระบอกเซียมซีในวัดให้สมจริง ใช้เซนเซอร์มือถือและฟิสิกส์จริง ทุกเลขมีโอกาสเท่ากัน">
+<meta name="description" content="Fortune Stick แอปเซียมซีที่จำลองการเขย่ากระบอกเซียมซีในวัด ใช้เซนเซอร์มือถือและฟิสิกส์จริง ทุกเลขมีโอกาสเท่ากัน">
+<meta name="theme-color" content="#6b1414">
 <meta property="og:title" content="Fortune Stick | เซียมซีเสมือนจริง">
-<meta property="og:description" content="เขย่าจริง ลุ้นจริง ได้เลขจริง แท่งเซียมซีหลุดออกจากกระบอกด้วยฟิสิกส์จริง">
+<meta property="og:description" content="เขย่าจริง ลุ้นจริง ได้เลขจริง ลองเขย่ากระบอกได้บนหน้าเว็บ">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&family=Noto+Serif+Thai:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="preload" href="assets/fonts/noto-serif-thai-thai-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/home.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="wrap">
-  <header class="nav">
-    <a class="brand" href="#top">Fortune Stick</a>
-    <nav><a href="#features">จุดเด่น</a><a href="#how">วิธีเล่น</a><a href="#fair">ความยุติธรรม</a><a href="privacy.html">นโยบายความเป็นส่วนตัว</a></nav>
-  </header>
+<div class="backdrop"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
 
-  <div class="hero" id="top">
-    <div>
-      <span class="badge">เร็ว ๆ นี้บน iOS และ Android</span>
-      <h1>เซียมซีเสมือนจริง<br>เขย่าจริง ลุ้นจริง ได้เลขจริง</h1>
-      <p class="lead">ถือมือถือเหมือนถือกระบอกเซียมซี เขย่าให้ได้จังหวะ แล้วรอดูว่าแท่งไหนจะหลุดออกมา ไม่ใช่แค่กดปุ่มสุ่ม</p>
-      <a class="btn" href="#how">ดูวิธีเล่น</a>
-      <a class="btn ghost" href="https://github.com/khana-speakup/FortuneStick">ติดตามความคืบหน้า</a>
+<header class="nav">
+  <a class="brand" href="index.html">Fortune Stick</a>
+  <nav><a href="#how">วิธีเล่น</a><a href="#fair">ความยุติธรรม</a><a href="privacy.html">ความเป็นส่วนตัว</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <h1><span>เขย่าจริง</span><span>ลุ้นจริง</span><span>ได้เลขจริง</span></h1>
+    <p class="lead">แอปเซียมซีที่ให้คุณถือมือถือแทนกระบอก แล้วเขย่าจนแท่งหลุดออกมาเอง</p>
+  </div>
+  <div class="act">
+    <button class="btn" id="shake" type="button">เขย่ากระบอก</button>
+    <p class="result" id="result" aria-live="polite">หรือจับกระบอกแล้วเขย่าไปมา</p>
+  </div>
+  <div id="grab" aria-hidden="true"></div>
+</section>
+
+<section class="ritual" id="how">
+  <div class="pin">
+    <ol class="steps">
+      <li><h2>ตั้งจิตอธิษฐาน</h2><p>นึกถึงเรื่องที่อยากรู้ จะพิมพ์ไว้หรือเก็บไว้ในใจก็ได้</p></li>
+      <li><h2>หยิบกระบอก</h2><p>ถือมือถือนิ่ง ๆ 1.5 วินาทีให้เซนเซอร์จับท่าของคุณ แล้วเอียงกระบอก 25 ถึง 60 องศา</p></li>
+      <li><h2>เขย่าให้ได้จังหวะ</h2><p>แรงไปแท่งจะหกออกมาหลายแท่ง เบาไปก็ไม่ออก ฟังเสียงไม้กระทบกันแล้วค่อย ๆ จับจังหวะ</p></li>
+      <li><h2>แท่งหลุดหนึ่งแท่ง</h2><p>แท่งที่ร่วงพ้นปากกระบอกคือแท่งของคุณ ไม่มีปุ่มสุ่มมาเลือกแทน</p></li>
+      <li><h2>อ่านใบเซียมซี</h2><p>เลขบนแท่งพาไปหาใบทำนาย อ่านภาพรวมก่อน แล้วเลือกอ่านแยกตามเรื่องที่ถาม</p></li>
+    </ol>
+    <div class="slip">
+      <p class="no">1</p>
+      <p class="grade">ดีมาก</p>
+      <p class="verse">ดวงตะวันขึ้นฟ้า แสงทองส่องทาง<br>สิ่งที่ตั้งใจไว้ จะค่อย ๆ กระจ่าง<br>ก้าวไปอย่างมั่นคง อย่าหวั่นไหว<br>ผู้ใหญ่และมิตรใกล้ จะช่วยหนุนเอง</p>
+      <small>ตัวอย่างใบเซียมซีจากในแอป</small>
     </div>
-    <svg viewBox="0 0 240 340" role="img" aria-label="กระบอกเซียมซีและแท่งเซียมซี">
-      <defs>
-        <linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#7a1d14"/><stop offset=".5" stop-color="#c0392b"/><stop offset="1" stop-color="#6a1810"/></linearGradient>
-        <linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#d9b36a"/><stop offset="1" stop-color="#9c7432"/></linearGradient>
-      </defs>
-      <g transform="rotate(-8 120 200)">
-        <rect x="88" y="10" width="10" height="120" rx="3" fill="url(#s)"/>
-        <rect x="108" y="0" width="10" height="130" rx="3" fill="url(#s)"/>
-        <rect x="128" y="18" width="10" height="112" rx="3" fill="url(#s)"/>
-        <rect x="148" y="8" width="10" height="122" rx="3" fill="url(#s)"/>
-        <rect x="60" y="120" width="120" height="200" rx="14" fill="url(#b)" stroke="#e8c06a" stroke-width="3"/>
-        <rect x="60" y="120" width="120" height="22" rx="8" fill="#e8c06a" opacity=".85"/>
-        <rect x="60" y="298" width="120" height="22" rx="8" fill="#e8c06a" opacity=".85"/>
-        <text x="120" y="232" text-anchor="middle" font-family="Noto Serif Thai,serif" font-size="46" fill="#f4e9d8">ซีม</text>
-      </g>
-    </svg>
+    <div class="tally" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   </div>
-</div>
+</section>
 
-<section id="features" class="alt"><div class="wrap">
-  <h2 class="center">ประสบการณ์เสี่ยงเซียมซีที่ไม่ใช่แค่ปุ่มสุ่ม</h2>
-  <div class="grid">
-    <div class="card"><h3>เขย่าด้วยมือจริง</h3><p>อ่านเซนเซอร์เร่งความเร็วและการเอียงของมือถือ จังหวะ แรง และมุมเอียงของคุณมีผลต่อการเขย่า</p></div>
-    <div class="card"><h3>ฟิสิกส์กระบอกจริง</h3><p>แท่งเซียมซีเคลื่อนและหลุดออกจากกระบอกด้วยฟิสิกส์ 3 มิติ ไม่ใช่แอนิเมชันสำเร็จรูป</p></div>
-    <div class="card"><h3>ตั้งจิตอธิษฐานก่อนเขย่า</h3><p>พิมพ์คำขอหรือคิดในใจ แล้วถือค้างให้เซนเซอร์ปรับเทียบ เหมือนตั้งสมาธิก่อนเสี่ยงทายจริง</p></div>
-    <div class="card"><h3>คำทำนายหลายหมวด</h3><p>อ่านคำทำนายภาพรวมและแยกเป็นหมวด เช่น การงาน การเงิน ความรัก สุขภาพ</p></div>
-    <div class="card"><h3>แชร์และตั้งเป็นวอลเปเปอร์</h3><p>บันทึกใบเซียมซีเป็นรูปสวย ๆ ส่งให้เพื่อน หรือใช้เป็นวอลเปเปอร์ให้โชคดีทุกวัน</p></div>
-    <div class="card"><h3>ธีมและกระบอกพิเศษ</h3><p>เลือกธีม กระบอกทอง และชุดเซียมซีเพิ่มเติม ซื้อเฉพาะที่ชอบ</p></div>
+<section class="fair" id="fair">
+  <div class="top">
+    <h2 class="rise">ทุกเลขมีโอกาส 1 ใน 28 เท่ากัน</h2>
+    <div class="rise">
+      <p>ก่อนเขย่าทุกครั้ง แอปสลับเลขทั้ง 28 ลงบนแท่งใหม่หมด แท่งไหนหลุดก็ไม่มีเลขใดได้เปรียบ การซื้อ Pro หรือไอเท็มพิเศษก็ไม่เปลี่ยนโอกาสนี้</p>
+      <button class="btn" id="mix" type="button">สลับเลขใหม่</button>
+    </div>
   </div>
-</div></section>
+  <div class="row" id="row" aria-hidden="true"></div>
+</section>
 
-<section id="how"><div class="wrap">
-  <h2 class="center">เล่นอย่างไร</h2>
-  <ol class="steps">
-    <li><b>ตั้งจิตอธิษฐาน</b><br>นึกถึงสิ่งที่อยากรู้</li>
-    <li><b>หยิบกระบอก</b><br>ถือค้าง 1.5 วินาทีให้เซนเซอร์ปรับเทียบ</li>
-    <li><b>เขย่า</b><br>เอียง 25 ถึง 60 องศา เขย่าให้ได้จังหวะ</li>
-    <li><b>รอแท่งหลุด</b><br>แท่งที่ออกจากกระบอกคือเลขของคุณ</li>
-    <li><b>อ่านคำทำนาย</b><br>ดูใบเซียมซีและคำทำนายแต่ละหมวด</li>
-  </ol>
-</div></section>
+<section class="inside">
+  <h2 class="rise">ถามได้ 7 เรื่องจากแท่งเดียว</h2>
+  <div class="bands">
+    <div class="band" data-dir="-1"><span>การงาน</span><span>การเงิน</span><span>ความรัก</span><span>สุขภาพ</span></div>
+    <div class="band" data-dir="1"><span>การเดินทาง</span><span>ของหาย</span><span>คดีความ</span></div>
+  </div>
+  <div class="cols">
+    <div class="rise"><h3>ส่งใบให้เพื่อน</h3><p>บันทึกใบเซียมซีเป็นรูป แล้วแชร์ต่อได้จากในแอป</p></div>
+    <div class="rise"><h3>ตั้งเป็นวอลเปเปอร์</h3><p>เปลี่ยนใบที่ชอบให้เป็นภาพหน้าจอมือถือ</p></div>
+    <div class="rise"><h3>ย้อนดูใบเก่า</h3><p>ประวัติการเสี่ยงเซียมซีเก็บอยู่ในเครื่องของคุณ</p></div>
+  </div>
+</section>
 
-<section id="fair" class="alt"><div class="wrap">
-  <h2 class="center">ยุติธรรมกับทุกเลข</h2>
-  <p class="center" style="max-width:62ch;margin:0 auto;color:var(--mute)">ก่อนเขย่าทุกครั้ง แอปจะสลับเลขทั้งหมดไปยังแท่งต่าง ๆ แบบสุ่มด้วยตัวสุ่มที่ปลอดภัย ดังนั้นไม่ว่าแท่งไหนจะหลุด ทุกเลขมีโอกาสเท่ากัน (1 ใน N) การซื้อ Pro หรือไอเท็มพิเศษไม่มีผลต่อโอกาสของเลขเลย</p>
-</div></section>
+<section class="dress" id="dress">
+  <h2 class="rise">แต่งกระบอกให้เป็นของคุณ</h2>
+  <div class="spot"></div>
+  <fieldset id="canisters"><legend>กระบอก</legend></fieldset>
+  <fieldset id="themes"><legend>ธีมสี</legend></fieldset>
+  <p>Fortune Stick กำลังพัฒนาสำหรับ iOS และ Android อยากรู้วันเปิดตัวหรือมีคำถาม เขียนมาที่ <a href="mailto:luckysnap.support@gmail.com">luckysnap.support@gmail.com</a></p>
+</section>
+</main>
 
-<section><div class="wrap center">
-  <h2>อยากรู้ก่อนใคร</h2>
-  <p style="color:var(--mute)">แอปกำลังพัฒนา ดูความคืบหน้าและคู่มือได้ที่ GitHub</p>
-  <a class="btn" href="https://github.com/khana-speakup/FortuneStick">ไปที่ GitHub</a>
-  <a class="btn ghost" href="privacy.html">นโยบายความเป็นส่วนตัว</a>
-</div></section>
-
-<footer><div class="wrap">
-  <p>© 2026 Fortune Stick · <a href="privacy.html">นโยบายความเป็นส่วนตัว</a></p>
-  <p>แอปนี้จัดทำเพื่อความบันเทิงและความเชื่อส่วนบุคคล คำทำนายไม่ใช่คำแนะนำทางการแพทย์ กฎหมาย หรือการเงิน</p>
-</div></footer>
+<footer>
+  <p>จัดทำเพื่อความบันเทิงและความเชื่อส่วนบุคคล คำทำนายไม่ใช่คำแนะนำทางการแพทย์ กฎหมาย หรือการเงิน</p>
+  <p>© 2026 Fortune Stick <a href="privacy.html">นโยบายความเป็นส่วนตัว</a></p>
+</footer>
+<script type="module" src="assets/home.js"></script>
 </body>
 </html>
